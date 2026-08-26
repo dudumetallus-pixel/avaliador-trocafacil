@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUB Troca Fácil</title>
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="./favicon-v2.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32-v2.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16-v2.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png?v=2">
+<link rel="apple-touch-icon-precomposed" href="./apple-touch-icon-v2.png?v=2">
+<link rel="manifest" href="./site-v2.webmanifest?v=2">
+<meta name="apple-mobile-web-app-title" content="HUB Troca Fácil">
+<meta name="application-name" content="HUB Troca Fácil">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+:root{
+  --bg:#000;
+  --card:#0b0b0b;
+  --card2:#111;
+  --ink:#fff;
+  --muted:#aaa;
+  --line:#292929;
+  --yellow:#ffcc00;
+  --yellow2:#ffe066;
+  --danger:#ff5c5c;
+  --shadow:0 18px 44px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top right,rgba(255,204,0,.10),transparent 30%),
+    #000;
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+button,input{font:inherit}
+button{touch-action:manipulation}
+[hidden]{display:none!important}
+.yellow{color:var(--yellow)}
+
+/* ===== HUB ===== */
+.hub-shell{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px 14px;
+}
+.hub-card{
+  width:min(920px,100%);
+  background:
+    radial-gradient(circle at 88% 8%,rgba(255,204,0,.16),transparent 28%),
+    linear-gradient(145deg,#080808,#111);
+  border:1px solid rgba(255,204,0,.22);
+  border-radius:28px;
+  padding:clamp(22px,5vw,48px);
+  box-shadow:0 28px 80px rgba(0,0,0,.52);
+}
+.hub-top{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  margin-bottom:28px;
+}
+.hub-mark{
+  width:64px;height:64px;
+  flex:0 0 64px;
+  display:grid;place-items:center;
+  border-radius:18px;
+  background:var(--yellow);
+  color:#000;
+  font-size:24px;
+  font-weight:1000;
+  letter-spacing:-.06em;
+  box-shadow:0 12px 35px rgba(255,204,0,.18);
+}
+.hub-title{
+  margin:0;
+  font-size:clamp(34px,7vw,60px);
+  line-height:.98;
+  letter-spacing:-.055em;
+}
+.hub-subtitle{
+  margin:9px 0 0;
+  color:#aaa;
+  line-height:1.45;
+}
+.hub-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.hub-option{
+  appearance:none;
+  width:100%;
+  min-height:190px;
+  border:1px solid #303030;
+  border-radius:22px;
+  background:linear-gradient(155deg,#151515,#0c0c0c);
+  color:#fff;
+  padding:24px;
+  text-align:left;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.hub-option:after{
+  content:"→";
+  position:absolute;
+  right:22px;
+  bottom:17px;
+  font-size:32px;
+  font-weight:900;
+  color:var(--yellow);
+}
+.hub-option:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,204,0,.65);
+  box-shadow:0 15px 38px rgba(0,0,0,.35);
+}
+.hub-option:focus-visible{
+  outline:3px solid rgba(255,204,0,.35);
+  outline-offset:3px;
+}
+.hub-option-kicker{
+  display:inline-flex;
+  padding:5px 8px;
+  border-radius:999px;
+  background:rgba(255,204,0,.10);
+  border:1px solid rgba(255,204,0,.17);
+  color:#ffe781;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+.hub-option h2{
+  margin:16px 0 7px;
+  font-size:28px;
+}
+.hub-option p{
+  margin:0;
+  color:#a8a8a8;
+  line-height:1.45;
+  max-width:330px;
+}
+.hub-system{
+  border-color:rgba(255,204,0,.32);
+  background:
+    radial-gradient(circle at 90% 10%,rgba(255,204,0,.12),transparent 35%),
+    linear-gradient(155deg,#171300,#0c0c0c);
+}
+.hub-back-row{
+  max-width:1080px;
+  margin:0 auto;
+  padding:12px 12px 0;
+}
+.hub-back{
+  border:1px solid #353535;
+  background:#111;
+  color:#fff;
+  border-radius:12px;
+  padding:10px 13px;
+  font-weight:850;
+  cursor:pointer;
+}
+.hub-back:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* ===== AVALIADOR ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:18px 12px 52px}
+.hero{
+  background:linear-gradient(135deg,#050505,#111);
+  border:1px solid rgba(255,204,0,.2);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand img{width:165px;max-width:46vw;height:auto;display:block;border-radius:8px}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.02;letter-spacing:-.03em}
+.hero p{margin:0;color:#d7d7d7;font-size:14px;line-height:1.45}
+.panel{
+  margin-top:16px;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,204,0,.06),transparent);
+}
+.panel-head h2{margin:0;font-size:20px}
+.step{
+  font-size:11px;font-weight:900;color:#ffe781;
+  background:rgba(255,204,0,.10);
+  border:1px solid rgba(255,204,0,.18);
+  border-radius:999px;padding:6px 9px
+}
+.panel-body{padding:16px}
+.gen-grid,.model-grid,.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:9px;
+}
+.gen-btn,.model-btn,.memory-btn{
+  border:1px solid #303030;
+  background:#141414;
+  color:#fff;
+  border-radius:13px;
+  padding:13px 12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.16s ease;
+}
+.gen-btn:hover,.model-btn:hover,.memory-btn:hover{border-color:#777}
+.gen-btn.active,.model-btn.active,.memory-btn.active{
+  background:var(--yellow);
+  color:#000;
+  border-color:var(--yellow);
+  box-shadow:0 0 0 3px rgba(255,204,0,.10);
+}
+.model-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.model-group[hidden]{display:none!important}
+.hint{margin:0;color:#999;font-size:13px;line-height:1.45}
+.selected-model{margin-bottom:12px;color:#ddd;font-size:13px}
+.selected-model strong{color:#fff}
+.defects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+}
+.defect{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  border:1px solid #2d2d2d;
+  background:#121212;
+  border-radius:14px;
+  padding:13px;
+  cursor:pointer;
+}
+.defect:has(input:checked){
+  border-color:var(--yellow);
+  background:rgba(255,204,0,.07);
+}
+.defect input{
+  appearance:none;
+  width:22px;height:22px;
+  border:2px solid #666;
+  border-radius:6px;
+  margin:0;flex:0 0 22px;
+  display:grid;place-items:center;
+}
+.defect input:checked{
+  background:var(--yellow);
+  border-color:var(--yellow);
+}
+.defect input:checked::after{
+  content:"✓";
+  color:#000;
+  font-weight:1000;
+  font-size:15px;
+}
+.defect-title{font-weight:850;display:block}
+.defect small{display:block;color:#999;margin-top:3px;line-height:1.3}
+.result{
+  margin-top:16px;
+  background:linear-gradient(135deg,#181300,#090909);
+  border:1px solid rgba(255,204,0,.25);
+  border-radius:20px;
+  padding:18px;
+}
+.result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.result-label{color:#d1d1d1;font-size:13px}
+.result-value{
+  font-size:clamp(38px,8vw,64px);line-height:1;font-weight:1000;
+  color:var(--yellow);letter-spacing:-.04em;margin-top:4px
+}
+.base-line{font-size:13px;color:#aaa;margin-top:8px}
+.breakdown{
+  margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.10);
+  display:grid;gap:7px;font-size:13px;
+}
+.breakdown-row{display:flex;justify-content:space-between;gap:14px}
+.breakdown-row span:last-child{font-weight:850}
+.reset{
+  border:1px solid #3b3b3b;background:#111;color:#fff;
+  border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer
+}
+.copy-btn{
+  border:0;background:var(--yellow);color:#000;
+  border-radius:12px;padding:10px 12px;font-weight:900;cursor:pointer
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.footer{margin-top:20px;text-align:center;color:#777;font-size:12px}
+.warning{margin-top:12px;color:#bdbdbd;font-size:12px;line-height:1.45}
+
+/* ===== CALCULADORA ===== */
+.calc-wrap{max-width:1080px;margin:0 auto;padding:8px 12px 52px}
+.calc-hero{
+  background:
+    radial-gradient(circle at 90% 0,rgba(255,204,0,.12),transparent 34%),
+    linear-gradient(135deg,#050505,#111);
+  border:1px solid rgba(255,204,0,.20);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.calc-hero h1{margin:0 0 8px}
+.calc-hero p{color:#aaa;margin:0;line-height:1.45}
+.calc-input-card{
+  margin-top:16px;padding:18px;
+  background:linear-gradient(180deg,#0c0c0c,#111);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;
+}
+.calc-input-card label{
+  display:block;color:#bdbdbd;font-size:12px;font-weight:900;
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px
+}
+.calc-input-wrap{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid #353535;background:#050505;
+  border-radius:16px;padding:5px 15px
+}
+.calc-prefix{font-size:22px;font-weight:950;color:var(--yellow)}
+#saleValue{
+  width:100%;border:0;outline:0;background:transparent;color:#fff;
+  padding:13px 0;font-size:clamp(25px,6vw,38px);font-weight:950
+}
+#saleValue::placeholder{color:#4f4f4f}
+.calc-note{color:#777;font-size:11px;margin-top:9px;line-height:1.4}
+.calc-table{
+  margin-top:16px;background:#0d0d0d;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow)
+}
+.calc-row{
+  display:grid;grid-template-columns:1.05fr 1.45fr 1fr;
+  align-items:center;gap:10px;padding:13px 17px;border-top:1px solid #232323
+}
+.calc-row:first-child{border-top:0}
+.calc-head{
+  background:#151515;color:#aaa;font-size:11px;font-weight:900;
+  text-transform:uppercase;letter-spacing:.045em
+}
+.calc-pay{color:#b9b9b9;font-weight:800}
+.calc-client{color:#e8e8e8}
+.calc-total{text-align:right;color:#fff;font-weight:900}
+.calc-row[data-kind="debit"] .calc-pay,
+.calc-row[data-kind="debit"] .calc-total{color:var(--yellow)}
+.calc-empty{color:#666!important}
+.calc-footer{margin-top:18px;text-align:center;color:#666;font-size:12px}
+
+@media(max-width:850px){
+  .hub-options{grid-template-columns:1fr}
+  .hub-option{min-height:145px}
+}
+@media(max-width:650px){
+  .hub-shell{padding:10px 8px}
+  .hub-card{border-radius:20px;padding:20px 14px}
+  .hub-top{align-items:flex-start}
+  .hub-mark{width:52px;height:52px;flex-basis:52px;border-radius:14px;font-size:20px}
+  .hub-option{min-height:145px;padding:19px}
+  .hub-option h2{font-size:24px;margin-top:12px}
+  .wrap{padding:9px 8px 36px}
+  .hero{padding:16px 13px;border-radius:17px}
+  .brand img{width:125px}
+  .panel{border-radius:16px}
+  .panel-body{padding:13px}
+  .panel-head{padding:13px 14px}
+  .gen-grid{grid-template-columns:repeat(3,1fr)}
+  .model-group{grid-template-columns:1fr 1fr}
+  .memory-grid{grid-template-columns:repeat(2,1fr)}
+  .defects{grid-template-columns:1fr}
+  .calc-wrap{padding:6px 8px 34px}
+  .calc-hero{border-radius:17px;padding:17px 14px}
+  .calc-input-card{border-radius:16px;padding:13px}
+  .calc-table{border-radius:16px}
+  .calc-row{
+    grid-template-columns:.92fr 1.45fr 1fr;
+    gap:6px;padding:11px 10px;font-size:12px
+  }
+  .calc-head{font-size:9px}
+  .calc-client,.calc-total{white-space:nowrap}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HUB ===== -->
+<section id="hubView" class="hub-shell">
+  <div class="hub-card">
+    <div class="hub-top">
+      <div class="hub-mark">TF</div>
+      <div>
+        <h1 class="hub-title">HUB <span class="yellow">Troca Fácil</span></h1>
+        <p class="hub-subtitle">Ferramentas rápidas para o time de vendas.</p>
+      </div>
+    </div>
+
+    <div class="hub-options">
+      <button class="hub-option" id="openEvaluator" type="button">
+        <span class="hub-option-kicker">COMPRA</span>
+        <h2>AVALIADOR</h2>
+        <p>Avalie iPhones por modelo, memória e defeitos e veja o valor máximo de compra.</p>
+      </button>
+
+      <button class="hub-option" id="openCalculator" type="button">
+        <span class="hub-option-kicker">VENDA</span>
+        <h2>CALCULADORA</h2>
+        <p>Digite o valor base e veja débito e todas as opções de crédito até 18x.</p>
+      </button>
+
+      <!-- NOVO BOTÃO -->
+      <button class="hub-option hub-system" id="openSystem" type="button">
+        <span class="hub-option-kicker">GESTÃO</span>
+        <h2>SISTEMA</h2>
+        <p>Acesse estoque, vendas, pronta entrega, comissões e as rotinas do Sistema Troca Fácil.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AVALIADOR ===== -->
+<main id="evaluatorView" hidden>
+  <div class="hub-back-row">
+    <button class="hub-back" data-go-hub type="button">← HUB Troca Fácil</button>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <img src="./preview-icon-tf.png" alt="Troca Fácil">
+        <div>
+          <h1>Avaliador de <span class="yellow">iPhones</span></h1>
+          <p>Escolha o modelo, a memória e marque os defeitos. O valor máximo de compra é calculado automaticamente.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Escolha a linha</h2><span class="step">1 de 4</span></div>
+      <div class="panel-body">
+        <div class="gen-grid">
+          <button class="gen-btn" data-gen="11" type="button">Linha 11</button>
+          <button class="gen-btn" data-gen="12" type="button">Linha 12</button>
+          <button class="gen-btn" data-gen="13" type="button">Linha 13</button>
+          <button class="gen-btn" data-gen="14" type="button">Linha 14</button>
+          <button class="gen-btn" data-gen="15" type="button">Linha 15</button>
+          <button class="gen-btn" data-gen="16" type="button">Linha 16</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="modelPanel">
+      <div class="panel-head"><h2>Escolha o modelo</h2><span class="step">2 de 4</span></div>
+      <div class="panel-body">
+        <p class="hint" id="modelHint">Primeiro escolha uma linha acima.</p>
+
+        <div class="model-group" data-group="11" hidden>
+          <button class="model-btn" data-gen="11" data-model="iPhone 11" type="button">iPhone 11</button>
+          <button class="model-btn" data-gen="11" data-model="iPhone 11 Pro" type="button">iPhone 11 Pro</button>
+          <button class="model-btn" data-gen="11" data-model="iPhone 11 Pro Max" type="button">iPhone 11 Pro Max</button>
+        </div>
+
+        <div class="model-group" data-group="12" hidden>
+          <button class="model-btn" data-gen="12" data-model="iPhone 12 mini" type="button">iPhone 12 mini</button>
+          <button class="model-btn" data-gen="12" data-model="iPhone 12" type="button">iPhone 12</button>
+          <button class="model-btn" data-gen="12" data-model="iPhone 12 Pro" type="button">iPhone 12 Pro</button>
+          <button class="model-btn" data-gen="12" data-model="iPhone 12 Pro Max" type="button">iPhone 12 Pro Max</button>
+        </div>
+
+        <div class="model-group" data-group="13" hidden>
+          <button class="model-btn" data-gen="13" data-model="iPhone 13 mini" type="button">iPhone 13 mini</button>
+          <button class="model-btn" data-gen="13" data-model="iPhone 13" type="button">iPhone 13</button>
+          <button class="model-btn" data-gen="13" data-model="iPhone 13 Pro" type="button">iPhone 13 Pro</button>
+          <button class="model-btn" data-gen="13" data-model="iPhone 13 Pro Max" type="button">iPhone 13 Pro Max</button>
+        </div>
+
+        <div class="model-group" data-group="14" hidden>
+          <button class="model-btn" data-gen="14" data-model="iPhone 14" type="button">iPhone 14</button>
+          <button class="model-btn" data-gen="14" data-model="iPhone 14 Plus" type="button">iPhone 14 Plus</button>
+          <button class="model-btn" data-gen="14" data-model="iPhone 14 Pro" type="button">iPhone 14 Pro</button>
+          <button class="model-btn" data-gen="14" data-model="iPhone 14 Pro Max" type="button">iPhone 14 Pro Max</button>
+        </div>
+
+        <div class="model-group" data-group="15" hidden>
+          <button class="model-btn" data-gen="15" data-model="iPhone 15" type="button">iPhone 15</button>
+          <button class="model-btn" data-gen="15" data-model="iPhone 15 Plus" type="button">iPhone 15 Plus</button>
+          <button class="model-btn" data-gen="15" data-model="iPhone 15 Pro" type="button">iPhone 15 Pro</button>
+          <button class="model-btn" data-gen="15" data-model="iPhone 15 Pro Max" type="button">iPhone 15 Pro Max</button>
+        </div>
+
+        <div class="model-group" data-group="16" hidden>
+          <button class="model-btn" data-gen="16" data-model="iPhone 16" type="button">iPhone 16</button>
+          <button class="model-btn" data-gen="16" data-model="iPhone 16 Plus" type="button">iPhone 16 Plus</button>
+          <button class="model-btn" data-gen="16" data-model="iPhone 16 Pro" type="button">iPhone 16 Pro</button>
+          <button class="model-btn" data-gen="16" data-model="iPhone 16 Pro Max" type="button">iPhone 16 Pro Max</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="memoryPanel">
+      <div class="panel-head"><h2>Escolha a memória</h2><span class="step">3 de 4</span></div>
+      <div class="panel-body">
+        <div class="selected-model" id="selectedModelText">Nenhum modelo selecionado.</div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="defectPanel">
+      <div class="panel-head"><h2>Marque os defeitos</h2><span class="step">4 de 4</span></div>
+      <div class="panel-body">
+        <div class="defects">
+          <label class="defect">
+            <input type="checkbox" data-type="fixed" data-value="50" data-label="Bateria 82% ou menos">
+            <span><span class="defect-title">Bateria 82% ou menos</span><small>Desconta R$ 50.</small></span>
+          </label>
+
+          <label class="defect">
+            <input type="checkbox" data-type="percent" data-value="20" data-label="Tela">
+            <span><span class="defect-title">Tela</span><small>Desconta 20% do valor de compra da tabela.</small></span>
+          </label>
+
+          <label class="defect">
+            <input type="checkbox" data-type="fixed" data-value="200" data-label="Vidro traseiro">
+            <span><span class="defect-title">Vidro traseiro</span><small>Desconta R$ 200.</small></span>
+          </label>
+
+          <label class="defect">
+            <input type="checkbox" data-type="percent" data-value="15" data-label="Conjunto de câmeras">
+            <span><span class="defect-title">Conjunto de câmeras</span><small>Desconta 15% do valor de compra da tabela.</small></span>
+          </label>
+
+          <label class="defect">
+            <input type="checkbox" data-type="fixed" data-value="200" data-label="Bateria precisa trocar">
+            <span><span class="defect-title">Bateria precisa trocar</span><small>Desconta R$ 200 quando a bateria precisa ser substituída.</small></span>
+          </label>
+        </div>
+
+        <div class="warning">
+          Os descontos são cumulativos. Os percentuais de tela e câmeras são calculados sobre o valor-base da tabela.
+        </div>
+
+        <div class="result">
+          <div class="result-top">
+            <div>
+              <div class="result-label">VALOR MÁXIMO PARA PAGAR</div>
+              <div class="result-value" id="finalValue">—</div>
+              <div class="base-line" id="baseLine">Selecione modelo e memória.</div>
+            </div>
+            <div class="actions">
+              <button class="copy-btn" id="copyBtn" type="button">Copiar avaliação</button>
+              <button class="reset" id="resetBtn" type="button">Limpar</button>
+            </div>
+          </div>
+          <div class="breakdown" id="breakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Troca Fácil • avaliador interno de compra</div>
+  </div>
+</main>
+
+<!-- ===== CALCULADORA ===== -->
+<section id="calculatorView" hidden>
+  <div class="hub-back-row">
+    <button class="hub-back" data-go-hub type="button">← HUB Troca Fácil</button>
+  </div>
+
+  <div class="calc-wrap">
+    <header class="calc-hero">
+      <h1>Calculadora de <span class="yellow">Parcelas</span></h1>
+      <p>Digite o valor base da venda. A tabela abaixo calcula automaticamente quanto o cliente pagará em cada forma de pagamento.</p>
+    </header>
+
+    <section class="calc-input-card">
+      <label for="saleValue">Valor base</label>
+      <div class="calc-input-wrap">
+        <span class="calc-prefix">R$</span>
+        <input id="saleValue" type="text" inputmode="decimal" autocomplete="off" placeholder="1.000,00" aria-label="Valor base da venda">
+      </div>
+      <div class="calc-note">Taxas configuradas conforme a tabela enviada, usando R$ 1.000,00 como referência.</div>
+    </section>
+
+    <section class="calc-table" aria-label="Opções de pagamento">
+      <div class="calc-row calc-head">
+        <div>Forma de pagamento</div>
+        <div>Cliente pagará</div>
+        <div style="text-align:right">Total</div>
+      </div>
+      <div id="paymentRows"></div>
+    </section>
+
+    <div class="calc-footer">Troca Fácil • calculadora interna de vendas</div>
+  </div>
+</section>
+
+<script>
+const SYSTEM_URL = 'https://sistema-troca-facil.vercel.app/';
+
+const DATA = {
+  "11":{
+    "iPhone 11":{"64 GB":499,"128 GB":599,"256 GB":699},
+    "iPhone 11 Pro":{"64 GB":799,"256 GB":899,"512 GB":999},
+    "iPhone 11 Pro Max":{"64 GB":899,"256 GB":999,"512 GB":1099}
+  },
+  "12":{
+    "iPhone 12 mini":{"64 GB":799,"128 GB":899,"256 GB":999},
+    "iPhone 12":{"64 GB":899,"128 GB":999,"256 GB":1099},
+    "iPhone 12 Pro":{"128 GB":1299,"256 GB":1399,"512 GB":1499},
+    "iPhone 12 Pro Max":{"128 GB":1750,"256 GB":1850,"512 GB":1950}
+  },
+  "13":{
+    "iPhone 13 mini":{"128 GB":1199,"256 GB":1299,"512 GB":1399},
+    "iPhone 13":{"128 GB":1299,"256 GB":1399,"512 GB":1499},
+    "iPhone 13 Pro":{"128 GB":1999,"256 GB":2099,"512 GB":2199,"1 TB":2299},
+    "iPhone 13 Pro Max":{"128 GB":2299,"256 GB":2399,"512 GB":2499,"1 TB":2599}
+  },
+  "14":{
+    "iPhone 14":{"128 GB":1799,"256 GB":1899,"512 GB":1999},
+    "iPhone 14 Plus":{"128 GB":1950,"256 GB":2050,"512 GB":2150},
+    "iPhone 14 Pro":{"128 GB":2390,"256 GB":2490,"512 GB":2590,"1 TB":2690},
+    "iPhone 14 Pro Max":{"128 GB":2899,"256 GB":2999,"512 GB":3099,"1 TB":3199}
+  },
+  "15":{
+    "iPhone 15":{"128 GB":2399,"256 GB":2499,"512 GB":2599},
+    "iPhone 15 Plus":{"128 GB":2599,"256 GB":2699,"512 GB":2799},
+    "iPhone 15 Pro":{"128 GB":2850,"256 GB":2950,"512 GB":3050,"1 TB":3150},
+    "iPhone 15 Pro Max":{"256 GB":3399,"512 GB":3499,"1 TB":3599}
+  },
+  "16":{
+    "iPhone 16":{"128 GB":3199,"256 GB":3299,"512 GB":3399},
+    "iPhone 16 Plus":{"128 GB":3399,"256 GB":3499,"512 GB":3599},
+    "iPhone 16 Pro":{"128 GB":3700,"256 GB":3800,"512 GB":3900,"1 TB":4000},
+    "iPhone 16 Pro Max":{"256 GB":4399,"512 GB":4499,"1 TB":4599}
+  }
+};
+
+let selectedGen = null;
+let selectedModel = null;
+let selectedMemory = null;
+let baseValue = null;
+
+const money = (n) => n.toLocaleString('pt-BR',{
+  style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2
+});
+
+const moneyNoCents = (n) => n.toLocaleString('pt-BR',{
+  style:'currency',currency:'BRL',minimumFractionDigits:0,maximumFractionDigits:0
+});
+
+function clearActive(selector){
+  document.querySelectorAll(selector).forEach(el => el.classList.remove('active'));
+}
+
+function updateResult(){
+  const finalEl = document.getElementById('finalValue');
+  const baseLine = document.getElementById('baseLine');
+  const breakdown = document.getElementById('breakdown');
+
+  if(baseValue == null){
+    finalEl.textContent = '—';
+    baseLine.textContent = 'Selecione modelo e memória.';
+    breakdown.innerHTML = '';
+    return;
+  }
+
+  let deductions = [];
+  let totalDiscount = 0;
+
+  document.querySelectorAll('.defect input:checked').forEach(input => {
+    const type = input.dataset.type;
+    const val = Number(input.dataset.value);
+    const amount = type === 'percent' ? (baseValue * val / 100) : val;
+    totalDiscount += amount;
+    deductions.push({
+      label: input.dataset.label,
+      amount,
+      suffix: type === 'percent' ? ` (${val}%)` : ''
+    });
+  });
+
+  const finalValue = Math.max(0,baseValue-totalDiscount);
+  finalEl.textContent = money(finalValue);
+  baseLine.textContent = `${selectedModel} • ${selectedMemory} • tabela: ${moneyNoCents(baseValue)}`;
+
+  let out = `<div class="breakdown-row"><span>Valor-base</span><span>${money(baseValue)}</span></div>`;
+
+  deductions.forEach(d => {
+    out += `<div class="breakdown-row"><span>${d.label}${d.suffix}</span><span>− ${money(d.amount)}</span></div>`;
+  });
+
+  if(!deductions.length){
+    out += `<div class="breakdown-row"><span>Sem descontos selecionados</span><span>R$ 0,00</span></div>`;
+  }
+
+  breakdown.innerHTML = out;
+}
+
+document.querySelectorAll('.gen-btn').forEach(btn => {
+  btn.addEventListener('click',() => {
+    selectedGen = btn.dataset.gen;
+    selectedModel = null;
+    selectedMemory = null;
+    baseValue = null;
+
+    clearActive('.gen-btn');
+    clearActive('.model-btn');
+    clearActive('.memory-btn');
+    btn.classList.add('active');
+
+    document.querySelectorAll('.model-group').forEach(g => g.hidden = true);
+    const group = document.querySelector(`.model-group[data-group="${selectedGen}"]`);
+    if(group) group.hidden = false;
+
+    document.getElementById('modelHint').style.display = 'none';
+    document.getElementById('selectedModelText').textContent = 'Nenhum modelo selecionado.';
+    document.getElementById('memoryGrid').innerHTML = '';
+    document.querySelectorAll('.defect input').forEach(i => i.checked = false);
+
+    updateResult();
+    document.getElementById('modelPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+document.querySelectorAll('.model-btn').forEach(btn => {
+  btn.addEventListener('click',() => {
+    selectedGen = btn.dataset.gen;
+    selectedModel = btn.dataset.model;
+    selectedMemory = null;
+    baseValue = null;
+
+    clearActive('.model-btn');
+    clearActive('.memory-btn');
+    btn.classList.add('active');
+
+    document.getElementById('selectedModelText').innerHTML = `Selecionado: <strong>${selectedModel}</strong>`;
+
+    const grid = document.getElementById('memoryGrid');
+    grid.innerHTML = '';
+
+    Object.entries(DATA[selectedGen][selectedModel]).forEach(([memory,value]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'memory-btn';
+      b.textContent = `${memory} • ${moneyNoCents(value)}`;
+      b.dataset.memory = memory;
+      b.dataset.value = value;
+
+      b.addEventListener('click',() => {
+        selectedMemory = memory;
+        baseValue = Number(value);
+        clearActive('.memory-btn');
+        b.classList.add('active');
+        updateResult();
+        document.getElementById('defectPanel').scrollIntoView({behavior:'smooth',block:'start'});
+      });
+
+      grid.appendChild(b);
+    });
+
+    document.querySelectorAll('.defect input').forEach(i => i.checked = false);
+    updateResult();
+    document.getElementById('memoryPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+document.querySelectorAll('.defect input').forEach(input => {
+  input.addEventListener('change',updateResult);
+});
+
+document.getElementById('resetBtn').addEventListener('click',() => {
+  selectedGen = null;
+  selectedModel = null;
+  selectedMemory = null;
+  baseValue = null;
+
+  clearActive('.gen-btn');
+  clearActive('.model-btn');
+  clearActive('.memory-btn');
+
+  document.querySelectorAll('.model-group').forEach(g => g.hidden = true);
+  document.getElementById('modelHint').style.display = '';
+  document.getElementById('selectedModelText').textContent = 'Nenhum modelo selecionado.';
+  document.getElementById('memoryGrid').innerHTML = '';
+  document.querySelectorAll('.defect input').forEach(i => i.checked = false);
+
+  updateResult();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.getElementById('copyBtn').addEventListener('click',async() => {
+  if(baseValue == null) return;
+
+  let totalDiscount = 0;
+  let defectLines = [];
+
+  document.querySelectorAll('.defect input:checked').forEach(input => {
+    const type = input.dataset.type;
+    const val = Number(input.dataset.value);
+    const amount = type === 'percent' ? baseValue * val / 100 : val;
+    totalDiscount += amount;
+    defectLines.push(`- ${input.dataset.label}: -${money(amount)}`);
+  });
+
+  const finalValue = Math.max(0,baseValue-totalDiscount);
+  const text = [
+    'Troca Fácil - Avaliação',
+    `${selectedModel} - ${selectedMemory}`,
+    `Tabela: ${money(baseValue)}`,
+    defectLines.length ? defectLines.join('\n') : 'Sem descontos',
+    `Valor máximo para pagar: ${money(finalValue)}`
+  ].join('\n');
+
+  try{
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('copyBtn');
+    const old = btn.textContent;
+    btn.textContent = 'Copiado!';
+    setTimeout(() => btn.textContent = old,1400);
+  }catch(e){
+    alert(text);
+  }
+});
+
+updateResult();
+
+/* ===== Navegação HUB ===== */
+const hubView = document.getElementById('hubView');
+const evaluatorView = document.getElementById('evaluatorView');
+const calculatorView = document.getElementById('calculatorView');
+
+function showHubView(view){
+  hubView.hidden = view !== 'hub';
+  evaluatorView.hidden = view !== 'evaluator';
+  calculatorView.hidden = view !== 'calculator';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+document.getElementById('openEvaluator').addEventListener('click',() => {
+  showHubView('evaluator');
+});
+
+document.getElementById('openCalculator').addEventListener('click',() => {
+  showHubView('calculator');
+  setTimeout(() => document.getElementById('saleValue').focus(),50);
+});
+
+/* NOVO LINK PARA O SISTEMA */
+document.getElementById('openSystem').addEventListener('click',() => {
+  window.location.href = SYSTEM_URL;
+});
+
+document.querySelectorAll('[data-go-hub]').forEach(btn => {
+  btn.addEventListener('click',() => showHubView('hub'));
+});
+
+/* ===== Calculadora ===== */
+const PAYMENT_OPTIONS = [
+  {label:'DÉBITO',installments:1,factor:1.03082,kind:'debit'},
+  {label:'CRÉDITO 1x',installments:1,factor:1.05955},
+  {label:'CRÉDITO 2x',installments:2,factor:1.07331},
+  {label:'CRÉDITO 3x',installments:3,factor:1.08167},
+  {label:'CRÉDITO 4x',installments:4,factor:1.09016},
+  {label:'CRÉDITO 5x',installments:5,factor:1.09902},
+  {label:'CRÉDITO 6x',installments:6,factor:1.10803},
+  {label:'CRÉDITO 7x',installments:7,factor:1.11982},
+  {label:'CRÉDITO 8x',installments:8,factor:1.12943},
+  {label:'CRÉDITO 9x',installments:9,factor:1.13921},
+  {label:'CRÉDITO 10x',installments:10,factor:1.14943},
+  {label:'CRÉDITO 11x',installments:11,factor:1.15982},
+  {label:'CRÉDITO 12x',installments:12,factor:1.17055},
+  {label:'CRÉDITO 13x',installments:13,factor:1.18977},
+  {label:'CRÉDITO 14x',installments:14,factor:1.20120},
+  {label:'CRÉDITO 15x',installments:15,factor:1.22041},
+  {label:'CRÉDITO 16x',installments:16,factor:1.23259},
+  {label:'CRÉDITO 17x',installments:17,factor:1.26103},
+  {label:'CRÉDITO 18x',installments:18,factor:1.27437}
+];
+
+function parseBRValue(raw){
+  let s = String(raw || '').trim().replace(/[R$\s]/g,'').replace(/[^\d.,-]/g,'');
+  if(!s) return NaN;
+
+  const lastComma = s.lastIndexOf(',');
+  const lastDot = s.lastIndexOf('.');
+
+  if(lastComma > -1 && lastDot > -1){
+    if(lastComma > lastDot){
+      s = s.replace(/\./g,'').replace(',','.');
+    }else{
+      s = s.replace(/,/g,'');
+    }
+  }else if(lastComma > -1){
+    const decimals = s.length-lastComma-1;
+    s = decimals <= 2 ? s.replace(/\./g,'').replace(',','.') : s.replace(/,/g,'');
+  }else if(lastDot > -1){
+    const decimals = s.length-lastDot-1;
+    if(decimals === 3 && s.split('.').length > 1){
+      s = s.replace(/\./g,'');
+    }
+  }
+
+  return Number(s);
+}
+
+const saleValueInput = document.getElementById('saleValue');
+const paymentRows = document.getElementById('paymentRows');
+
+function renderPayments(){
+  const base = parseBRValue(saleValueInput.value);
+  const valid = Number.isFinite(base) && base > 0;
+
+  paymentRows.innerHTML = PAYMENT_OPTIONS.map(opt => {
+    if(!valid){
+      return `
+        <div class="calc-row" data-kind="${opt.kind || 'credit'}">
+          <div class="calc-pay">${opt.label}</div>
+          <div class="calc-client calc-empty">—</div>
+          <div class="calc-total calc-empty">—</div>
+        </div>`;
+    }
+
+    const total = base * opt.factor;
+    const installment = total / opt.installments;
+    const clientText = opt.kind === 'debit'
+      ? money(total)
+      : `${opt.installments} x ${money(installment)}`;
+
+    return `
+      <div class="calc-row" data-kind="${opt.kind || 'credit'}">
+        <div class="calc-pay">${opt.label}</div>
+        <div class="calc-client">${clientText}</div>
+        <div class="calc-total">${money(total)}</div>
+      </div>`;
+  }).join('');
+}
+
+saleValueInput.addEventListener('input',renderPayments);
+
+saleValueInput.addEventListener('blur',() => {
+  const value = parseBRValue(saleValueInput.value);
+  if(Number.isFinite(value) && value > 0){
+    saleValueInput.value = value.toLocaleString('pt-BR',{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
+  }
+});
+
+saleValueInput.addEventListener('focus',() => saleValueInput.select());
+
+renderPayments();
+</script>
+</body>
+</html>
