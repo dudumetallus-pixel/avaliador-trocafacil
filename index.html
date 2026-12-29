@@ -394,7 +394,7 @@ h1{margin:0 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.02;letter-spacing
   .calc-head{font-size:9px}
   .calc-client,.calc-total{white-space:nowrap}
 }
-</style>
+ .grade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}.grade-choice{display:flex;flex-direction:column;position:relative;gap:10px;padding:15px;border:1px solid #464646;border-radius:12px;cursor:pointer;background:#171717;color:#fff}.grade-choice input{position:absolute;right:12px;top:12px;accent-color:#ffcf00}.grade-choice strong{font-size:17px;color:#ffcf00}.grade-choice b{font-size:13px;line-height:1.4;color:#ddd}.grade-choice:has(input:checked){border:2px solid #ffcf00;padding:14px;background:#29230c}.battery-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}.battery-line input{width:88px;border:1px solid #555;border-radius:8px;background:#222;color:white;padding:10px;font-size:16px}.battery-change{font-weight:800;color:#ffcf00}.condition-details{margin:10px 0;border:1px solid #383838;border-radius:12px;padding:12px}.condition-details summary{cursor:pointer;font-weight:700;padding:6px}.condition-details .defects{margin-top:12px}.cond-title{margin:0;font-size:17px}@media(max-width:600px){.grade-grid{grid-template-columns:1fr}.grade-choice{gap:6px}.battery-line{gap:8px}} </style>
 </head>
 
 <body>
@@ -529,44 +529,15 @@ h1{margin:0 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.02;letter-spacing
     </section>
 
     <section class="panel" id="defectPanel">
-      <div class="panel-head"><h2>Marque os defeitos</h2><span class="step">4 de 4</span></div>
+      <div class="panel-head"><h2>Condição e avaliação</h2><span class="step">4 de 4</span></div>
       <div class="panel-body">
-        <div class="defects">
-          <label class="defect">
-            <input type="checkbox" data-type="fixed" data-value="50" data-label="Bateria 82% ou menos">
-            <span><span class="defect-title">Bateria 82% ou menos</span><small>Desconta R$ 50.</small></span>
-          </label>
-
-          <label class="defect">
-            <input type="checkbox" data-type="percent" data-value="20" data-label="Tela">
-            <span><span class="defect-title">Tela</span><small>Desconta 20% do valor de compra da tabela.</small></span>
-          </label>
-
-          <label class="defect">
-            <input type="checkbox" data-type="fixed" data-value="200" data-label="Vidro traseiro">
-            <span><span class="defect-title">Vidro traseiro</span><small>Desconta R$ 200.</small></span>
-          </label>
-
-          <label class="defect">
-            <input type="checkbox" data-type="percent" data-value="15" data-label="Conjunto de câmeras">
-            <span><span class="defect-title">Conjunto de câmeras</span><small>Desconta 15% do valor de compra da tabela.</small></span>
-          </label>
-
-          <label class="defect">
-            <input type="checkbox" data-type="percent" data-value="25" data-label="Face ID - OFF">
-            <span><span class="defect-title">Face ID - OFF</span><small>Desconta 25% do valor de compra da tabela.</small></span>
-          </label>
-
-          <label class="defect">
-            <input type="checkbox" data-type="fixed" data-value="200" data-label="Bateria precisa trocar">
-            <span><span class="defect-title">Bateria precisa trocar</span><small>Desconta R$ 200 quando a bateria precisa ser substituída.</small></span>
-          </label>
-        </div>
-
-        <div class="warning">
-          Os descontos são cumulativos. Os percentuais de tela, câmeras e Face ID são calculados sobre o valor-base da tabela.
-        </div>
-
+        <h3 class="cond-title">Estado do aparelho</h3>
+        <div class="grade-grid"><label class="grade-choice"><input type="radio" name="grade" value="A"><strong>GRADE A</strong><b>Sem marcas de uso. Aparelho em excelente estado, totalmente original, sem defeitos ou necessidade de manutenção.</b></label><label class="grade-choice"><input type="radio" name="grade" value="B"><strong>GRADE B</strong><b>Leves marcas de uso, como pequenos riscos ou discretas marcas no aro.</b></label><label class="grade-choice"><input type="radio" name="grade" value="C"><strong>GRADE C</strong><b>Marcas de uso acentuadas, riscos profundos ou danos estéticos na carcaça.</b></label></div>
+        <div class="battery-line"><label for="batteryHealth"><b>Saúde da bateria *</b></label><input id="batteryHealth" type="number" min="0" max="100" step="1" placeholder="%" inputmode="numeric"><span class="battery-change">83% ou menos: − R$ 130</span></div>
+        <div id="gradeNotice" class="warning" hidden>Grade ajustada para B: Grade A não aceita defeitos, manutenção ou mensagens de peças.</div>
+        <details class="condition-details"><summary>Defeitos identificados <span id="defCount"></span></summary><div class="defects"><label class="defect"><input type="checkbox" data-defect="screen"><span><span class="defect-title">Tela — troca necessária</span><small>20% de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="back"><span><span class="defect-title">Vidro traseiro</span><small>R$ 200 de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="cameras"><span><span class="defect-title">Conjunto de câmeras</span><small>15% de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="faceid"><span><span class="defect-title">Face ID OFF</span><small>30% de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="battery"><span><span class="defect-title">Troca de bateria</span><small>R$ 250 de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="speaker_top"><span><span class="defect-title">Alto-falante superior</span><small>7% de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="speaker_bottom"><span><span class="defect-title">Alto-falante inferior</span><small>7% de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="microphones"><span><span class="defect-title">Microfones</span><small>7% de desconto</small></span></label><label class="defect"><input type="checkbox" data-defect="flash"><span><span class="defect-title">Flash</span><small>7% de desconto</small></span></label></div></details>
+        <details class="condition-details"><summary>Mensagens de peças trocadas <span id="msgCount"></span></summary><div class="defects"><label class="defect"><input type="checkbox" data-message="screen"><span><span class="defect-title">Mensagem de tela</span><small>5% de desconto</small></span></label><label class="defect"><input type="checkbox" data-message="battery"><span><span class="defect-title">Mensagem de bateria</span><small>5% de desconto</small></span></label><label class="defect"><input type="checkbox" data-message="camera"><span><span class="defect-title">Mensagem de câmera</span><small>5% de desconto</small></span></label><label class="defect"><input type="checkbox" data-message="other"><span><span class="defect-title">Outra mensagem de peça trocada</span><small>5% de desconto</small></span></label></div><div class="warning">Desconto acumulado das mensagens limitado a 10%.</div></details>
+        <div class="warning">Percentuais sobre o valor-base. A troca de bateria substitui o desconto por saúde da bateria.</div>
         <div class="result">
           <div class="result-top">
             <div>
@@ -686,50 +657,30 @@ function clearActive(selector){
   document.querySelectorAll(selector).forEach(el => el.classList.remove('active'));
 }
 
-function updateResult(){
-  const finalEl = document.getElementById('finalValue');
-  const baseLine = document.getElementById('baseLine');
-  const breakdown = document.getElementById('breakdown');
-
-  if(baseValue == null){
-    finalEl.textContent = '—';
-    baseLine.textContent = 'Selecione modelo e memória.';
-    breakdown.innerHTML = '';
-    return;
-  }
-
-  let deductions = [];
-  let totalDiscount = 0;
-
-  document.querySelectorAll('.defect input:checked').forEach(input => {
-    const type = input.dataset.type;
-    const val = Number(input.dataset.value);
-    const amount = type === 'percent' ? (baseValue * val / 100) : val;
-    totalDiscount += amount;
-    deductions.push({
-      label: input.dataset.label,
-      amount,
-      suffix: type === 'percent' ? ` (${val}%)` : ''
-    });
-  });
-
-  const finalValue = Math.max(0,baseValue-totalDiscount);
-  finalEl.textContent = money(finalValue);
-  baseLine.textContent = `${selectedModel} • ${selectedMemory} • tabela: ${moneyNoCents(baseValue)}`;
-
-  let out = `<div class="breakdown-row"><span>Valor-base</span><span>${money(baseValue)}</span></div>`;
-
-  deductions.forEach(d => {
-    out += `<div class="breakdown-row"><span>${d.label}${d.suffix}</span><span>− ${money(d.amount)}</span></div>`;
-  });
-
-  if(!deductions.length){
-    out += `<div class="breakdown-row"><span>Sem descontos selecionados</span><span>R$ 0,00</span></div>`;
-  }
-
-  breakdown.innerHTML = out;
+const DEFECTS={screen:['Tela',20,0],back:['Vidro traseiro',0,200],cameras:['Conjunto de câmeras',15,0],faceid:['Face ID OFF',30,0],battery:['Troca de bateria',0,250],speaker_top:['Alto-falante superior',7,0],speaker_bottom:['Alto-falante inferior',7,0],microphones:['Microfones',7,0],flash:['Flash',7,0]};
+function evaluation(){
+ const gradeInput=document.querySelector('input[name="grade"]:checked'),battery=document.getElementById('batteryHealth'),defects=[...document.querySelectorAll('[data-defect]:checked')].map(x=>x.dataset.defect),messages=[...document.querySelectorAll('[data-message]:checked')].map(x=>x.dataset.message);
+ let grade=gradeInput?.value, health=Number(battery.value),adjusted=false;
+ if(grade==='A'&&(defects.length||messages.length)){grade='B';document.querySelector('input[name="grade"][value="B"]').checked=true;adjusted=true}
+ document.getElementById('gradeNotice').hidden=!adjusted;
+ document.getElementById('defCount').textContent=defects.length?'('+defects.length+')':'';
+ document.getElementById('msgCount').textContent=messages.length?'('+messages.length+')':'';
+ if(baseValue==null||!grade||battery.value===''||!Number.isInteger(health)||health<0||health>100)return null;
+ const deductions=defects.map(k=>({label:DEFECTS[k][0],amount:baseValue*DEFECTS[k][1]/100+DEFECTS[k][2]}));
+ if(health<=83&&!defects.includes('battery'))deductions.push({label:'Saúde da bateria de 83% ou menos',amount:130});
+ if(grade==='C')deductions.push({label:'Grade C',amount:baseValue*.07});
+ if(messages.length)deductions.push({label:'Mensagens de peças trocadas',amount:baseValue*Math.min(10,messages.length*5)/100});
+ return {grade,health,defects,messages,deductions,finalValue:Math.max(0,Math.round((baseValue+(grade==='A'?100:0)-deductions.reduce((a,x)=>a+x.amount,0))*100)/100)};
 }
-
+function updateResult(){
+ const finalEl=document.getElementById('finalValue'),baseLine=document.getElementById('baseLine'),breakdown=document.getElementById('breakdown'),v=evaluation();
+ document.getElementById('copyBtn').disabled=!v;
+ if(!v){finalEl.textContent='—';baseLine.textContent=baseValue==null?'Selecione modelo e memória.':'Selecione a grade e informe a saúde da bateria.';breakdown.innerHTML='';return}
+ finalEl.textContent=money(v.finalValue);baseLine.textContent=selectedModel+' • '+selectedMemory+' • GRADE '+v.grade+' • Bateria '+v.health+'%';
+ breakdown.innerHTML=v.deductions.map(x=>'<div class="breakdown-row"><span>'+x.label+'</span><span>− '+money(x.amount)+'</span></div>').join('');
+}
+function clearCondition(){document.querySelectorAll('.defect input,input[name="grade"]').forEach(i=>i.checked=false);document.getElementById('batteryHealth').value='';}
+document.querySelectorAll('input[name="grade"],#batteryHealth').forEach(i=>i.addEventListener('input',updateResult));
 document.querySelectorAll('.gen-btn').forEach(btn => {
   btn.addEventListener('click',() => {
     selectedGen = btn.dataset.gen;
@@ -749,7 +700,7 @@ document.querySelectorAll('.gen-btn').forEach(btn => {
     document.getElementById('modelHint').style.display = 'none';
     document.getElementById('selectedModelText').textContent = 'Nenhum modelo selecionado.';
     document.getElementById('memoryGrid').innerHTML = '';
-    document.querySelectorAll('.defect input').forEach(i => i.checked = false);
+    clearCondition();
 
     updateResult();
     document.getElementById('modelPanel').scrollIntoView({behavior:'smooth',block:'start'});
@@ -792,7 +743,7 @@ document.querySelectorAll('.model-btn').forEach(btn => {
       grid.appendChild(b);
     });
 
-    document.querySelectorAll('.defect input').forEach(i => i.checked = false);
+    clearCondition();
     updateResult();
     document.getElementById('memoryPanel').scrollIntoView({behavior:'smooth',block:'start'});
   });
@@ -816,35 +767,15 @@ document.getElementById('resetBtn').addEventListener('click',() => {
   document.getElementById('modelHint').style.display = '';
   document.getElementById('selectedModelText').textContent = 'Nenhum modelo selecionado.';
   document.getElementById('memoryGrid').innerHTML = '';
-  document.querySelectorAll('.defect input').forEach(i => i.checked = false);
+  clearCondition();
 
   updateResult();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
 document.getElementById('copyBtn').addEventListener('click',async() => {
-  if(baseValue == null) return;
-
-  let totalDiscount = 0;
-  let defectLines = [];
-
-  document.querySelectorAll('.defect input:checked').forEach(input => {
-    const type = input.dataset.type;
-    const val = Number(input.dataset.value);
-    const amount = type === 'percent' ? baseValue * val / 100 : val;
-    totalDiscount += amount;
-    defectLines.push(`- ${input.dataset.label}: -${money(amount)}`);
-  });
-
-  const finalValue = Math.max(0,baseValue-totalDiscount);
-  const text = [
-    'Troca Fácil - Avaliação',
-    `${selectedModel} - ${selectedMemory}`,
-    `Tabela: ${money(baseValue)}`,
-    defectLines.length ? defectLines.join('\n') : 'Sem descontos',
-    `Valor máximo para pagar: ${money(finalValue)}`
-  ].join('\n');
-
+  const v=evaluation();if(!v)return;
+  const text=['Troca Fácil - Avaliação',selectedModel+' - '+selectedMemory,'GRADE '+v.grade+' • Bateria '+v.health+'%',...v.deductions.map(x=>'- '+x.label+': -'+money(x.amount)),'Valor máximo para pagar: '+money(v.finalValue)].join('\n');
   try{
     await navigator.clipboard.writeText(text);
     const btn = document.getElementById('copyBtn');
@@ -987,3 +918,4 @@ renderPayments();
 </script>
 </body>
 </html>
+
